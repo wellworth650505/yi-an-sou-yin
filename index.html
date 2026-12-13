@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>醫案關鍵字搜尋</title>
+<meta name="application-name" content="醫案關鍵字搜尋" />
+<meta name="apple-mobile-web-app-title" content="醫案關鍵字搜尋" />
+<meta name="description" content="古法針灸學院・盧醫系：打日常的詞，就能找到對應的醫案子索引。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="醫案關鍵字搜尋" />
+<meta property="og:description" content="古法針灸學院・盧醫系：打日常的詞，就能找到對應的醫案子索引。" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="醫案關鍵字搜尋" />
+<meta name="twitter:description" content="古法針灸學院・盧醫系：打日常的詞，就能找到對應的醫案子索引。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#f4f6f5; --surface:#ffffff; --surface2:#eef3f1;
+--ink:#1c2b28; --muted:#52665f; --line:#d8e2de;
+--teal:#0f5e55; --teal-dark:#0a423c; --teal-soft:#e0efeb;
+--amber:#92400e; --amber-soft:#fef3c7; --amber-line:#f0d48a;
+--mark:#fde68a; --mark-ink:#78350f;
+--shadow:0 10px 30px rgba(15,94,85,.10);
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#101816; --surface:#18211f; --surface2:#1e2a27;
+--ink:#e8f0ee; --muted:#a7bab5; --line:#2c3d39;
+--teal:#3dbfa9; --teal-dark:#7fd8c6; --teal-soft:#17332e;
+--amber:#fbbf24; --amber-soft:#33270a; --amber-line:#6b5410;
+--mark:#854d0e; --mark-ink:#fef3c7;
+--shadow:0 10px 30px rgba(0,0,0,.35);
+}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0; background:var(--bg); color:var(--ink);
+font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+font-size:18px; line-height:1.65; -webkit-font-smoothing:antialiased;
+padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+button,input{font:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 56px}
+.eyebrow{font-size:.9rem;font-weight:700;letter-spacing:.12em;color:var(--teal);margin:4px 0 8px}
+h1{font-family:"Noto Serif TC",serif;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.3;margin:0 0 10px;font-weight:900}
+.lede{margin:0;color:var(--muted);font-size:1.08rem}
+.lede strong{color:var(--ink)}
+.notice{
+margin:18px 0 0;background:var(--amber-soft);border:1px solid var(--amber-line);
+border-radius:14px;padding:16px 18px;font-size:1.02rem;line-height:1.7;
+}
+.notice strong{font-weight:900}
+.notice p{margin:0}
+.notice p+p{margin-top:8px}
+.search-card{
+position:sticky;top:10px;z-index:20;margin:22px 0 0;
+background:var(--surface);border:1px solid var(--line);border-radius:20px;
+box-shadow:var(--shadow);padding:18px;
+}
+.search-label{font-weight:900;font-size:1.1rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.search-box{position:relative}
+.search-box>svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+#q{
+width:100%;min-height:62px;border:2px solid var(--teal);border-radius:14px;
+background:var(--surface);color:var(--ink);
+font-size:1.25rem;font-weight:700;padding:12px 50px 12px 50px;outline:none;
+}
+#q::placeholder{color:var(--muted);font-weight:500;font-size:1.1rem}
+#q:focus{box-shadow:0 0 0 4px var(--teal-soft)}
+#clearBtn{
+position:absolute;right:8px;top:50%;transform:translateY(-50%);
+width:42px;height:42px;border:none;border-radius:50%;cursor:pointer;
+background:var(--surface2);color:var(--muted);font-size:1.1rem;line-height:1;
+display:none;place-items:center;
+}
+#clearBtn.show{display:grid}
+.try-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.try-label{font-size:.95rem;color:var(--muted);font-weight:700}
+.chip{
+min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer;
+border:1.5px solid var(--teal);background:var(--teal-soft);color:var(--teal-dark);
+font-weight:700;font-size:1.02rem;
+}
+.chip:hover,.chip:focus-visible{background:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.chip:hover,.chip:focus-visible{color:#06231f}}
+.search-hint{margin:12px 2px 0;font-size:.92rem;color:var(--muted)}
+.count{margin:22px 2px 0;font-size:1rem;color:var(--muted)}
+.count strong{color:var(--teal);font-size:1.2rem}
+.count .kw{color:var(--ink);font-weight:900}
+.results{display:grid;gap:12px;margin-top:14px;list-style:none;padding:0}
+.card{
+position:relative;
+background:var(--surface);border:1px solid var(--line);border-radius:16px;
+padding:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.card-main{flex:1 1 260px;min-width:0}
+.card h2{font-family:"Noto Serif TC",serif;font-size:1.35rem;line-height:1.45;margin:0 0 6px;font-weight:900;overflow-wrap:anywhere}
+.count-pill{
+display:inline-block;background:var(--teal-soft);color:var(--teal-dark);
+font-weight:900;font-size:.95rem;padding:3px 12px;border-radius:999px;
+}
+.open-btn{
+flex:none;min-height:52px;padding:10px 18px;border-radius:12px;
+border:1.5px solid var(--teal);background:var(--teal);color:#fff;
+font-weight:700;font-size:1rem;text-decoration:none;
+display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;
+touch-action:manipulation;-webkit-touch-callout:default;
+}
+/* 整張卡片都是這個連結的範圍：輕按或長按卡片任何位置都能開啟／跳出瀏覽器選單 */
+.open-btn::after{content:"";position:absolute;inset:0;border-radius:16px}
+.open-btn:hover,.open-btn:focus-visible{background:var(--teal-dark);border-color:var(--teal-dark)}
+.card-actions{flex:none;display:flex}
+@media (prefers-color-scheme: dark){
+.open-btn{color:#06231f}
+.open-btn:hover,.open-btn:focus-visible{color:#06231f}
+}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2px}
+.empty{
+display:none;text-align:center;background:var(--surface);border:1px dashed var(--line);
+border-radius:16px;padding:36px 20px;margin-top:14px;
+}
+.empty.show{display:block}
+.empty h2{font-family:"Noto Serif TC",serif;margin:0 0 8px;font-size:1.35rem}
+.empty p{color:var(--muted);margin:0 auto 16px;max-width:30em}
+.empty .chip{margin:0 4px 8px}
+.how{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.how h2{font-family:"Noto Serif TC",serif;font-size:1.3rem;margin:0 0 10px}
+.how ol{margin:0;padding-left:1.4em;color:var(--muted)}
+.how li{margin:6px 0}
+.how strong{color:var(--ink)}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+@media (max-width:520px){
+/* 手機上搜尋卡不黏住，避免捲動時蓋住結果卡片、擋住輕按與長按 */
+.search-card{position:static}
+.wrap{padding:18px 14px 48px}
+.card{padding:16px}
+.card-actions{width:100%}
+.open-btn{flex:1 1 0;padding-left:8px;padding-right:8px}
+#q{font-size:1.18rem;padding-left:44px;padding-right:14px}
+#q::placeholder{font-size:.98rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="eyebrow">古法針灸學院・盧醫系</p>
+<h1>醫案關鍵字搜尋</h1>
+<p class="lede">打日常的詞，就能找到對應的子索引。</p>
+
+<div class="notice"><p>點「<strong>前往臉書子索引</strong>」會開新分頁。若跳到臉書 App 顯示無法存取，改<strong>長按按鈕</strong>，選「<strong>在新分頁中開啟</strong>」。</p></div>
+
+<div class="search-card">
+<p class="search-label">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+搜尋子索引
+</p>
+<div class="search-box">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+<input id="q" type="text" inputmode="search" autocomplete="off" placeholder="試試打：芒果、落枕、膝蓋痛" aria-label="搜尋醫案關鍵字" />
+<button id="clearBtn" type="button" aria-label="清除搜尋">✕</button>
+</div>
+<div class="try-row">
+<span class="try-label">點一下試試：</span>
+<button class="chip" type="button" data-search="芒果">芒果</button>
+<button class="chip" type="button" data-search="落枕">落枕</button>
+<button class="chip" type="button" data-search="膝蓋痛">膝蓋痛</button>
+</div>
+<p class="search-hint">邊打邊篩，不用按 Enter。打兩個詞（中間空一格）代表兩個都要符合。</p>
+</div>
+
+<p class="count" id="count" aria-live="polite"></p>
+<ul class="results" id="results"></ul>
+
+<div class="empty" id="empty">
+<h2>找不到符合的子索引</h2>
+<p id="emptyText">換一個日常一點的詞試試，例如食物名稱、身體部位，或不舒服的感覺。</p>
+<button class="chip" type="button" data-search="芒果">搜「芒果」</button>
+<button class="chip" type="button" data-search="">看全部</button>
+</div>
+
+<section class="how">
+<h2>怎麼找</h2>
+<ol>
+<li>在上面<strong>打關鍵字</strong>，例如「芒果」。</li>
+<li>找到對應的<strong>子索引</strong>。</li>
+<li>點卡片或「<strong>前往臉書子索引</strong>」按鈕，會開新分頁進到社團子索引。若跳到臉書 App 顯示無法存取，改<strong>長按按鈕</strong>選「<strong>在新分頁中開啟</strong>」，就會留在瀏覽器打開。</li>
+</ol>
+</section>
+
+<footer><p>本頁只列子索引標題與筆數，詳細醫案請回社團原文查看。</p></footer>
+</div>
+
+<script>
+var DATA = [{"title":"【醫案索引｜總目錄】2026.12.2 更新","label":"目錄／入門","url":"https://is.gd/h8akOr","keywords":["醫案索引","總目錄"]},{"title":"問診簡介","label":"目錄／入門","url":"https://is.gd/u7o2sz","keywords":["醫案索引","問診","十問"]},{"title":"十問單","label":"目錄／入門","url":"https://is.gd/W5fBTT","keywords":["醫案索引","問診","十問"]},{"title":"胸腹、中下焦相關","count":106,"url":"https://is.gd/KzXijl","keywords":["胃酸","消化不良","噁酸","胃虛痛","胃痛","舌尖麻","喘","口渴","久咳","咳嗽","酒後胃酸","肚子不舒服","胃不舒服","心悸","經期不順","月經不順","呼吸急促","中焦運化失常","頭沈重","脖子緊","後腦勺緊","太陽穴痛","胃脹","胸悶","左胸痛","胸痛","霍亂","上吐下瀉","嘔吐","腹瀉","胃悶痛","心跳大力","左腋下抽筋","抽筋","脾虛濕疹","濕疹","脾虛","拉肚子","胃脹氣","肩臂痛","長年經痛","經痛","生理痛","胃酸逆流","打嗝","左腹不舒服","腹痛","想吐","心跳快","胃脹痛","噁心","左下腹痛","喜按","關格","食不下","大便不通","腸阻塞","便秘","全身痠","發熱","大便軟","前額疼痛","頭痛","食即吐","下腹部疼痛","腰痠背痛","臍下腹痛","腰酸","臀酸","欲嘔","產後乳量不足","乳量不足","妊娠宮縮腹痛","宮縮","上腹痛","拒按","脾濕","納差","胃口差","盲腸炎","闌尾炎","食物中毒","腸鳴","腹滿","腹脹","心血管問題","血壓","心跳","強心","脅肋痛","身重","肩背緊繃","暑熱","心胸悶","脈動過快","怕熱","下腹疼痛","定時發作","怕冷","頭昏","頭暈","左肩痛","頭脹","喉嚨痛","插管挫傷","經期過長","崩漏","月經不止","中脘胃痛","呼吸不暢","呼吸困難","暈眩","心神不寧","煩躁","小便尿不出","小便不利","排尿困難","脹氣","腹脹如鼓","前陰搔癢","搔癢","帶下","異物感","左側腹痛","左胸脅肋痛","左後背膏肓痛","背痛","左肩沉重","肩痛","睡前胃脹悶","乳糖不耐","心痛","氣上衝","牙齦不適","西瓜汁","肩痠","後頸不利","腹脹不適","經期變短","月經變短","胃食道逆流","氣喘","胃絞痛","左胸疼痛","脫肛","排便出血","血便","便血","急性腸胃炎","腸胃炎","心臟瓣膜閉鎖不全","心臟衰竭","肚子痛","側頭痛","胃部灼熱","胃無力","左前胸抽筋","胸抽筋","尿道炎","尿道發炎","陰腫","排結石","結石","泌尿道感染","尿道感染","長期失眠","失眠","心臟痛","腸胃不適","汗不出","悶","沒精神","疲倦","胸口堵塞感","膽囊炎","左側卵巢痛","卵巢痛","隱隱閃痛","呼吸道過敏","過敏","清鼻涕","喉痰不止","喉痰"]},{"title":"頭面相關（非外感）-1","count":120,"url":"https://is.gd/UZ83Uo","keywords":["近視","老花眼","虛熱咳嗽","咳嗽","有痰","甜食","炸物","喉嚨異物感","癢咳","巔頂頭痛","頭痛","太陽穴痛","口臭","左側頭痛","眼睛乾澀","乾眼","左後腦痛","臉麻","MC前頭痛","月經前頭痛","血虛頭痛","眼球痛","眼睛痛","全頭劇烈痛","針眼","麥粒腫","MC前頭暈","月經前頭暈","血虛頭暈","頭暈","頭痛如裂","唇皰疹","鼻竇炎","前額痛","上呼吸道不舒服","耳閉","耳聾","長期鼻子過敏","鼻子過敏","過敏","下巴面皰","面皰","容易疲勞","疲勞","胃食道逆流","輕微潰瘍","潰瘍","腿部浮腫","浮腫","牙齦痛","牙痛","脖子痛","頭頂痛","喉嚨腫脹","舌頭破皮","上門牙破皮","腎陰虛","頭脹","後腦杓暈","清喉嚨","喉嚨癢","左眼紅癢","眼睛紅","眼睛癢","耳朵癢","口苦","下眼皮小肉芽","肉芽","嘴唇破皮","破皮難收口","耳朵痛","耳骨痛","耳塞","牙齦腫","牙齦腫痛","頭面熱","額頭癢","頭癢","偏頭痛","睡眠不足","脹氣","劇烈全頭痛","暈","前額沉重","中暑","眉頭緊","噁心","嘔吐","右側頭部抽痛","抽痛","左眼結膜外傷","眼睛外傷","右眼麥粒腫","生理期頭痛","肩頸痠痛","經期頭痛","顴髎痛","臉痛","側頭痛","清晨咳痰","咳痰","胃虛","肺熱","脾濕","氣管卡住","胸口悶","胸悶","眩暈","頭沉重","暈船","頭脹痛","暈浪","欲嘔","想吐","耳下疼痛","轉頭不利","下頷骨痛","鼻子不通","鼻塞","後頭悶脹","睡不好","火氣大","肚子不舒服","頭部爆痛","頸椎緊繃","脖子緊","聲音沙啞","喉嚨沙沙","清痰","側頭脹痛","後頭痛","眼痛","眼睛紅腫","眼癢","喉嚨燙傷","扁桃腺發炎","扁桃腺腫脹","喉嚨痛","兩頰痠痛","臉頰痛","右眼發紅","喉嚨腫","酒後面紅","臉紅","上左牙齦腫痛","膿包","頭不舒服","無法入睡","睡不著","乾眼症","經期前頭昏沉","頭昏沉","後腦脹痛","牙齦出血","咬到臉頰","高山症","高血壓","遺傳性頭痛","轉頭耳後痛","耳後痛","頭昏","右手指痠軟無力","肩痛","視網膜病變","視力異常","腹脹","左眼眼瞼癢痛","發炎","白膿","用眼過度","眼睛痠痛","牙齦內側腫","腦震盪","水晃感","右眼針眼","右後腦杓痛","後腦杓痛","食積","燠熱","胃口差","嘴巴很乾","口渴","長針眼","牙齦長膿包","牙齦膿包","胃口不好","腮腺炎","左上眼瞼針眼","耳鳴","重影","眼球痠疼","眼睛痠","唇皰疹急性發作","唇皰疹發作","耳內痛","舌尖破洞","舌尖潰瘍","潛水耳鳴","多年耳鳴"]},{"title":"頭面相關（非外感）-2","count":35,"url":"https://is.gd/oBjddP","keywords":["眼球韌帶拉扯","眼睛疲勞","左上牙齦疼","牙齦疼","牙痛","宿醉","頭痛","喝咖啡睡不著","睡不著","舌頭燙傷","頭暈","眼皮跳","眼皮跳不停","運動後頭痛","左牙齒痛","牙齒痛","胃火","大頭瘟","嘴唇腫","發斑","耳前痛","耳朵痛","頰內水泡","水泡","視物模糊","項部瘰癧","頭部刺癢","巨髎穴紅腫","紅腫","滲血","難癒合","後腦杓痛","暈眩","噁心","想吐","牙齦痛","胃堵","耳後抽痛","開車提神","提神","宵夜","消化不良","腎虛","喉嚨痛","咳嗽","中暑","晨起噁心","嘔吐","前額痛","長期頭痛","頭風","常年久咳","久咳","四年久咳","舌尖麻","喘","口渴","植牙術後疼痛","植牙痛","顏面神經失調","顏面神經","眼皮下垂","眼皮重","微腫","熬夜頭痛","舌頭破洞","偏頭痛","眼睛紅"]},{"title":"外感相關","count":158,"url":"https://is.gd/S2wGEt","keywords":["濕聚於頭","頭暈","怕冷","風寒外感","夾濕","頭痛","想吐","濕","虛熱上逆","喉嚨癢","喉嚨虛熱","癢咳","咳嗽","肺經虛熱","喉嚨痛","喉嚨乾啞","喉嚨乾","大頭瘟","偏頭痛","臉頰痛","耳痛","扁桃腺痛","怕風","後腦沉重","MC","外感","後腦勺暈重","外感風寒","畏寒","發燒","前額痛","後腦痛","傷寒","太陽病","惡寒","頭重","體痛","複雜外感","先寒後熱","口渴","溫病","頭項強痛","身微熱","怕熱","煩躁","脖子緊","後腦緊","腳冷","太陽穴痛","呼吸中止症","睡眠呼吸中止","太陰外感","胃痛","拉肚子","腹瀉","後腦勺痛","濕性體質","頭頂痛","汗出","惡風","頭熱","涕清","打噴嚏","身寒","經期外感","目赤","眼睛紅","天冷寒濕","全頭痛","鼻塞","感冒","打嗝","流鼻水","胸悶","耳塞","頭昏","胸口有痰","呼吸不順","臉腫","發熱","發汗","漏汗","汗出不止","柴胡桂枝湯證","喘","後腦熱痛","後腦杓痛","受冷","少陽證","左脅下悸","欲嘔","咽乾","口苦","發冷","自汗","濕痛","耳內有水感","有痰","流汗","鼻水","頸項強","太陽穴頭痛","全身熱","頭重腳輕","沒食慾","有痰音","左眼白睛紅","眼睛腫","自覺熱","鼻涕","眼眶疼痛","食慾差","懷孕頭痛","長期頭痛","肩頸酸","腰痠","腳趾抽筋","耳內水感","吹冷氣","頭脹熱","項強","脖子無法轉側","疲倦","熱病","汗不出","沒精神","耳鼻喉腫癢","腫癢","後腦杓暈悶","精神差","B型流感","流感","右肩頸緊","肩頸緊","鼻涕倒流","咽腫","口乾","胃不適","狂咳","狂嘔","頭爆痛","胃不舒服","乾嘔","冒汗","身疼","忽冷忽熱","高熱","唇乾","納差","汗多","身熱","胃熱","氣上逆","胸滿","受寒","心陽虛","後頭重","肩頸僵硬","胸口悶","脅肋疼","清涕","喉嚨癢咳","鼠蹊部淋巴腫痛","淋巴腫","眩暈","頭沉重","鼻腔乾燥","鼻腔灼熱","左側頭痛","前額重","小兒外感","喉嚨腫痛","沙啞","晨起喉嚨痛","鼻過敏","過敏","喉嚨不適","吹風頭痛","喉嚨乾痛","鼻水直流","腹痛","身體沉重","無力","大腿抽痛","覺得冷","喉嚨有痰","喉嚨腫脹","晨起流鼻水","眼眶脹痛","額頭脹痛","背寒","微發燒","後項緊","脹氣","習慣性偏頭痛","吹寒風","虛","發抖","微燒","膽經頭痛","鼻流清涕","強烈頭痛","腸胃型感冒","下腹痛","腺病毒感染","病毒感染","嚴重外感","新冠肺炎","快篩陽性","四肢痠軟","疲累","肩酸","低頭頭痛","喉嚨卡卡","失聲","腰腿肌肉痠痛","肌肉痠痛","感染新冠肺炎","COVID-19","喉嚨不利","心悸","腳酸","手腳冷","側頭痛","無法入睡","耳朵痛","頭昏沉","疑似新冠肺炎","兩側頭痛","腰痛","屁股痛","微怕冷","覺得熱","無汗","腰酸","不舒服","聲音沙啞","頭暈痛","身體無力","反胃","頭暈沉","想反胃","頭暈脹痛","全身痠痛","眼眶痛","眼睛痛","中暑後遺症","中暑","燥熱","食慾不振","頻尿","感染COVID-19","確診","高燒","骨頭痛","冷咳","全身發冷","前額暈痛","淋雨","喉嚨緊","側頭抽痛","胃口差","後頭重痛","食積","白痰","全身不適","手麻","沒味覺","全身無力","痰音","吸氣咳嗽","微痰","左上牙痛","牙痛","鼻咽腔痛","鼻咽痛","睡覺喉嚨癢","感染新冠","夜晚加劇","半夜左臉頰痛","新冠快篩陽","冬天狂咳","上吐下瀉","嘔吐","背緊繃","鼻子癢","喉嚨乾癢","脖子肩膀緊","胃中停水","黃鼻涕","乾咳","後腦杓重","單側喉嚨痛","重感冒","咳嗽未解","後腦杓沉重","頭昏脹","喉嚨疼痛","左後腦杓痛","後腦杓腫痛","外關腫","疑似新冠","流鼻水不止","著涼","後腦勺沉重","舌苔白膩","喝水無法解渴","身倦","心跳快","空氣","呼吸道過敏","清鼻涕","喉痰不止"]},{"title":"肩背腰、上肢相關","count":215,"url":"https://is.gd/4cbAm7","keywords":["左肩不舒服","肩不舒服","肩痛","長年肩背痠","肩背痠","肩膀不舒服","大椎突出","肩膀痺痛","肩膀痛","痺痛","左上臂痛","上臂痛","落枕","肩頸痛","頭轉側筋緊","肩傷劇痛","腰重痛","腰痛","不得轉側","不可俯仰","手指彎曲不利","手指不利","板機手","手臂麻木","手麻","手腕痛","閃到腰","膝關節痛","膀胱經肩背痛","肩背痛","手腕連臂痛","手臂痛","手掌麻","屈申困難","高血壓","肩井痛","長期肩膀頸部疼痛","兩側背痛","背痛","右側腰痛","腰痠","嚴重腰連腿痛","腿痛","肩頸僵硬","筋痛","臀部上方痠痛","臀部痠痛","椎間盤突出","後膝痠","左腰痛","右手腕抽筋痛","小指彎曲不能伸直","右腰不舒服","左側腰痠痛","蟲叮","傷口紅腫潰爛","紅腫","雙手水皰疹","水皰疹","無名指無法伸直","手指腫痛","委中集錦","腰背痠","膝蓋緊","腳痠","久站久坐不耐","腰痛14年","手指僵硬","握物痠疼","手指皮膚硬","龜裂","手肘痠","膝蓋窩痠","長期坐骨神經痛","坐骨神經痛","腰腿痠痛","腳麻","跌倒肩膀痛","右肩背痛","脖子痛","大椎疼痛","督脈疼痛","後腰痛","下背部疼痛","左腳抬不高","雙腳無力","手拇指關節痛","拇指痛","突發手腕痠痛","手腕痠痛","腰連腿疼","十年肩頸痠痛","肩頸痠痛","腎虛腰痛","僵直性脊椎炎","肩頸背痛","晨起頭痛","精神差","胃脹","納差","抱小孩手肘無力","手肘痠軟","肩膀緊","舉不高","掌骨間痛","手掌痛","右手臂疼痛","無力高舉","右手大魚際疼痛","右手舉不高","手臂無力","肩頸緊","脖子緊","打疫苗後肩臂腫脹疼痛","肩臂腫痛","硬塊","十七椎下劇烈疼痛","觸電般疼痛","手臂後側痠軟","手臂痠","常年左側腰痛","痙病","手指痙孿","手指抽筋","雙肩疼痛","手無法上舉","尻骨痛","手扭到","前臂腫","臂痛","腰閃到","右肩痛","無法舉起","肌腱破裂","滑液囊炎","頭昏","脖子僵硬","眼睛乾澀","手拇指屈伸不利","扳機指","右肩胛骨下疼痛","肩胛痛","手腕無力","肩胛附近痛","長年腰痠","左肩痠","肩痠","肝膽火","右手麻痺","右手腕扭轉疼痛","手背抽筋","手背痛","腫脹","腰正中間爆痛","後腰疼痛","腰椎痛","兩手小指麻痛","手痛","肘隧道症候群","尺神經壓迫","脊髓神經瘤","劇痛","左手腕轉動不利","跌坐","臀部痛","髖關節痠痛","右後膏肓痛","膏肓痛","肩前拉傷","右肩頸不適","左側腰痛","肩背緊","右手小指無法伸直","肩頸背痠痛","下腰背痛","右手拇指痛","右手陽谷痛","手指轉動不利","拇指板機指","板機指","手腕扭轉不利","陽谷壓痛","腕骨壓痛","右肩痠","胸肌緊繃","脊椎神經受刺激","胃口差","全身乏力","疲倦","薦骨痛","俯仰不利","手臂三角肌痠痛","手指疼痛","肌肉緊繃","左環跳不適","右胸連肩不適","髖關節不適","腰傷","頭轉側不利","肩胛骨旁痠痛","車禍肩痛","車禍腳痛","腳痛","左背韌帶痛","左肩摔傷","頸椎痠痛","右肩痠軟","右手臂痛","肩不舉","手指關節不利","無力抓握","手指無力","左髖疼痛","髖關節痛","手腕不適","腰部緊繃","腰緊","轉頸背痛","肩前痛","腰背酸","小腿疼痛","右胸側疼痛","胸痛","腰部拉傷","皮膚癢","熱","左腰拉傷","手中指板機指","手指痛","合谷痛","捐血後手臂無法舉起","手臂痠痛","肩痠緊","頸部側邊痠痛","脖子痠痛","轉頭不利","爬山腰痛","手腕按壓過度","無力","雙手小指發麻","手肘麻","腰椎痠痛","無法久坐","大拇指關節疼痛","右背不適","神門痠痛","吹冷風左腰痠軟","右腰連腿痛","肩痛不可舉","手無法舉起","尾椎痛","左小指關節疼痛","手指關節痛","中指外側痛","右肩胛骨旁疼痛","大腿無力","左腳踝痛","右腳足底筋膜炎","右腰不適","兩肩不適","手掌挫傷","右後腰痠","手拇指夾傷","側身緊繃疼痛","側身痛","側腰痛","三焦熱","手背癢","小指關節痛","無名指關節痛","雙肩沉重暴痠","聳肩","手神經萎縮","手指無法上抬","上臂肌肉拉傷","後腰痛醒","結石","脊椎痛","手肘痛","凌晨手臂疼痛","抱小孩上背疼痛","上背痛","手指受傷","腰痠背痛","背緊","靠近小指手腕痛","肩膀過勞痛","無法持物","臂疼","手不能舉","手腕痠疼","手腕尺側拉傷","右手無法後移","腰背拉傷","手腕無法出力","淋巴結","瘰癧","五十肩","大拇指無法施力","拇指無力","脖子筋緊","手臂拉傷","脊椎下腰痛","大拇指骨節發麻","拇指麻","手指麻","不明手痛","背痛如破","透前胸","肩關節脫臼","全身痠疼","屁股痛","左側腰刺痛","肩頸勞損疼痛","手麻無力","右腳腳踝扭傷","足跟痛","失眠"]},{"title":"下肢相關","count":103,"url":"https://is.gd/pChiDu","keywords":["膝蓋痛","雙腳沉重","脾濕","坐骨神經痛","腰連腿疼","腰痛","腿痛","腳背腫","腫","小腿劇烈癢","小腿癢","皮膚癢","小腿膀胱經緊","小腿緊","腳底麻","腳麻","足根痛","足跟痛","腳外踝扭傷","腳踝扭傷","外腳踝扭傷","環跳痛","臀部痛","腳底疼痛","走路困難","腳痛","腳扭傷","浮腫","腳腫","小腿後痛","小腿痛","過度運動鐵腿","鐵腿","小腿肚痠痛","膕斜下方痛","腓骨內側痛","大轉子痠痛","大腿側面痛","臀部後方坐骨神經痛","走路疼痛","大腿抽筋","抽筋","腳內踝扭傷","內踝骨疼痛","運動受傷","內膝眼痛","腳外踝癢","紅腫熱痛","腳踝痛","腫痛","左腳足跟痛","腳踝腫","膽經痛","右腳踝腫大","行走疼痛","膝蓋後緊","膝蓋脹痛","雙腿無力","腳外踝痛","左膝韌帶斷裂","手術後疼痛","無力","足底痛","湧泉痛","運動傷害","膝蓋受傷","第一足趾骨邊痛","痛風","腳外翻","撞到腰","撞到膝蓋","腳掌外側疼痛","腳掌痛","膝蓋著地受傷","丘墟痛","申脈痛","足底外側疼痛","束骨痛","左腳二三趾扭傷","腳趾扭傷","右腳掌痛","曲泉痛","腳趾抽筋","高血壓","腳踝腫痛","外踝後方痛","小腿痠痛","右腳膝蓋後疼痛","膝痛","無法屈伸","足臨泣痠痛","鼠蹊至大腿疼痛","鼠蹊痛","大腿痛","足底筋膜炎","腳內側扭傷","膝蓋後疼痛","扭到腳筋","腳筋痛","大腿不明腫塊","腫塊","爬山膝蓋痛","腳拇趾趾尖痛","腳趾痛","膝足跟痛","跌倒膝蓋撞傷","門牙痛","脖子拉傷","翻腳刀","肝經髂骨疼痛","髂肌疼痛","左髖不適","髖關節痛","足內踝拉傷","腳踝拉傷","小腿內側瘀腫","瘀腫","腳麻半年","小腿筋肉疼痛","膝蓋外側無力","小腿緊痛","腰腿痠麻","腰痠","腿麻","兩脇發疹","胸悶","容易累","睡不好","失眠","腳盤腫脹","髖關節置換術後走路痛","發軟無力","急性關節腫痛","關節腫痛","膝蓋不舒服","腳踝痠痛","小兒腳痠","腳痠","左腿痠軟疼痛","腿痠","太衝痛","膝蓋外側痛","足跟疼","前腳掌痛","左膝痛","左肩關節卡卡","肩痛","骨裂","商丘痛","委中緊","中風前兆","足三里痛","腿部癢腫","膕窩癢腫","長期腿麻","腿脹痛","腿僵硬","舉足困難","不能久站","半月板破裂","十字韌帶撕裂傷","膝蓋積水","車禍舊傷","發酸","肚子脹氣","脹氣","左膝蓋摔傷","腳踝紅腫痛","紅腫痛","嚴重膝蓋退化性關節炎","膝蓋退化性關節炎"]},{"title":"皮膚相關","count":28,"url":"https://is.gd/JlRVdR","keywords":["全身皮膚癢","皮膚癢","吃芒果","芒果","皮膚起疹","皮膚疹","背部皮膚癢","紅疹","身大熱","感覺冷","外感","大腿外側釘仔","釘仔","晚上起疹子","起疹子","背部起疹","覺得冷","大腿疹子","高燒","發癢","微燒","微癢","胸背腹小疹子","耳朵癢腫","手水腫","臉浮腫","頭頂痛","前額痛","發燒","四肢大面積出片疹","皮膚燙熱","無汗","高熱","無體力","精神差","臉腫","口苦口乾","疲倦","蕁麻疹","奇癢難耐","皮膚癢疹","起疹","長期濕疹","濕疹","秋冬癢","汗疱疹","蚊蟲叮咬","紅腫痛","皮膚紅腫","指縫紅疹","癢","脫屑","皮膚起紅疹","嚴重突發性面皰","面皰","痘痘","吃螃蟹","螃蟹","唇皰疹","皰疹","頭皮癢","手掌癢","手指癢","鵝掌風","BNT疫苗","異位性皮膚炎","皮膚炎","疫苗","脖子後面濕疹","紅腫癢","蟲叮","傷口紅腫潰爛","紅腫","潰爛","皮膚乾燥發癢","皮膚乾燥","三焦熱","手指縫癢","手背癢","脾虛濕疹","狗咬傷","傷口不易收口","傷口","臉上長痘","疔瘡腫","疔瘡","腫","大腿內側乾癢","乾癢"]},{"title":"複雜、嚴重度高、暫時無法分類","count":62,"url":"https://is.gd/k8ycLF","keywords":["衝任不調","任脈五針","心腎不交","高血壓","腦瘤","糖尿病","血糖過低","易熱","易渴","頻尿","疲倦","陰虛陽亢","舌頭破","舌破","脾虛","血虛","頭暈","想吐","小兒睡眠品質不佳","睡眠差","兒童失眠","失眠","中暑","頭痛","但熱不寒","發熱","腎陰虛","口乾","口中如膠","身熱如火","牙痛","吸不到空氣","冒冷汗","臉色發白","頭暴痛","煩躁","胸悶","胃脹","下肢水腫","水腫","嘴唇乾裂","拉肚子","腹瀉","頭腦暈","痔瘡","嚴重便祕","便祕","腳腫","坐立不安","中風","臉紅","睡眠不好","手腳不便","小便不順","尿道感染","精神差","胃陰虛","肝膽濕熱","欲嘔","喘","攝護腺","全身虛弱","下半身痠軟","小便發痠","僵直性脊椎炎","肩頸背痛","晨起頭痛","納差","嚴重腎陰虛","脾濕","重感冒","感冒","外感","發燒","痔瘡撕裂傷","武漢肺炎","新冠肺炎","低燒","後腦痛","癢咳","頭昏重","肩頸膏肓痠痛","眼酸澀","眼睛模糊","痰飲","心搏過快","心悸","排尿疼痛","結石","小便不利","後腰痠痛","自覺熱","口臭","汗疹發癢","皮膚癢","虛火","大便難","舌紅","舌裂","夜尿","白內障","眼睛紅癢","怕熱","怕冷","瘢痕灸","瘢痕","AZ疫苗","疫苗","發冷","痠痛","腹痛","睡不好","身體發炎感","發炎","忽冷忽熱","全身痠痛","微熱","默德納疫苗","手臂痠痛","癢","紅","腫","手臂無法舉","局部微熱","汗出","怕風","畏寒","腹中熱","手臂不適","肩背痛","打疫苗","右半部緊繃","緊繃","半夜醒來睡不著","胸口灼熱","喉嚨痛","注射處痠痛","腸躁症","睡眠品質差","不孕","不好入睡","深度睡眠問題","左腋下淋巴結腫大","淋巴結腫大","左手臂疼痛","活動不利","疫苗後遺症","短氣","側頭痛","胎位不正","飯後脹氣","容易渴","脹氣","癢疹","夢靨不寧","惡夢","胃灼熱","雙頰冒痘","痘痘","外關運用","大出血","脂肪肝","風池腫痛","外關腫痛","腫痛","子宮肌線症","血崩","睡眠障礙","食物過敏","眼睛紅腫","呼吸困難","吐","微喘","過敏"]},{"title":"醫案索引｜艾灸案例","label":"筆數未標示","url":"https://is.gd/cL6t77","keywords":["醫案索引","艾灸","直接灸","灸關元","艾柱","懸灸","辨認一切陽虛證法","艾灸上火解","清燥美顏湯","護理","米粒灸","冬天狂咳","米粒灸三里","改善腹瀉","補陽","改善咳嗽","前額痛","塑身","精神變好","免疫力提升","較不怕冷","改善各種症狀","蚊蟲叮咬久久不好"]}];
+var qInput = document.getElementById('q');
+var clearBtn = document.getElementById('clearBtn');
+var resultsEl = document.getElementById('results');
+var countEl = document.getElementById('count');
+var emptyEl = document.getElementById('empty');
+var emptyText = document.getElementById('emptyText');
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function terms(){
+  return qInput.value.trim().split(/[\s　,，、]+/).filter(Boolean);
+}
+/* 同義詞組：組內任一詞都當成同一組搜尋，打「鼻血」找得到「鼻衄」「流鼻血」，反之亦然 */
+var SYNONYM_GROUPS = [['鼻血', '鼻衄', '流鼻血']];
+function termAlternatives(t){
+  var alts = [t];
+  SYNONYM_GROUPS.forEach(function(group){
+    var hit = null;
+    group.forEach(function(w){
+      if(t.indexOf(w) !== -1 && (!hit || w.length > hit.length)) hit = w;
+    });
+    if(hit){
+      group.forEach(function(w){
+        var v = t.split(hit).join(w);
+        if(alts.indexOf(v) === -1) alts.push(v);
+      });
+    }
+  });
+  return alts;
+}
+function highlight(text, ts){
+  var out = esc(text);
+  var pats = ts.filter(Boolean).slice()
+    .sort(function(a, b){ return b.length - a.length; })
+    .map(function(t){ return esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+  if(!pats.length) return out;
+  return out.replace(new RegExp(pats.join('|'), 'gi'), function(m){
+    return '<mark>' + m + '</mark>';
+  });
+}
+function render(){
+  var ts = terms();
+  var lower = ts.map(function(t){ return t.toLowerCase(); });
+  var expanded = [];
+  lower.forEach(function(t){
+    termAlternatives(t).forEach(function(a){
+      if(expanded.indexOf(a) === -1) expanded.push(a);
+    });
+  });
+  clearBtn.classList.toggle('show', qInput.value.length > 0);
+  var matched = DATA.filter(function(item){
+    var hay = (item.title + ' ' + item.keywords.join(' ')).toLowerCase();
+    return lower.every(function(t){
+      return termAlternatives(t).some(function(a){ return hay.indexOf(a) !== -1; });
+    });
+  });
+  if(ts.length){
+    countEl.innerHTML = '搜尋「<span class="kw">' + esc(ts.join(' ＋ ')) + '</span>」，找到 <strong>' + matched.length + '</strong> 列。';
+  } else {
+    countEl.innerHTML = '全部 <strong>' + matched.length + '</strong> 列，其中 8 個子索引共 827 筆。打個詞試試，例如「芒果」。';
+  }
+  resultsEl.innerHTML = matched.map(function(item){
+    return '<li class="card">' +
+      '<div class="card-main"><h2>' + highlight(item.title, expanded) + '</h2>' +
+      '<span class="count-pill">' + esc(item.label ? item.label : item.count + ' 筆') + '</span></div>' +
+      '<div class="card-actions">' +
+      '<a class="open-btn" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer"' +
+      ' aria-label="前往臉書子索引：' + esc(item.title) + '">前往臉書子索引 <span aria-hidden="true">↗</span></a>' +
+      '</div></li>';
+  }).join('');
+  emptyEl.classList.toggle('show', matched.length === 0);
+  if(matched.length === 0 && ts.length){
+    emptyText.textContent = '沒有符合「' + ts.join('、') + '」的列。換一個日常一點的詞，或只打一個詞試試。';
+  }
+}
+function setSearch(v){
+  qInput.value = v;
+  render();
+  qInput.focus();
+  document.querySelector('.search-card').scrollIntoView({behavior:'smooth', block:'start'});
+}
+qInput.addEventListener('input', render);
+clearBtn.addEventListener('click', function(){ qInput.value=''; render(); qInput.focus(); });
+document.querySelectorAll('[data-search]').forEach(function(el){
+  el.addEventListener('click', function(){ setSearch(el.getAttribute('data-search')); });
+});
+render();
+</script>
+</body>
+</html>
